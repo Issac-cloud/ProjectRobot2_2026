@@ -1,0 +1,34 @@
+﻿ProjectRobot2_2026 - host-side test evidence
+Generated for the Task 2 UART parser and the Task 3 SHA-256 script.
+
+== 1. UART parser tests ==
+UART face-symbol parser tests
+========================================================================
+PASS  packet=b'08Y00'       expected='1'    actual='1'    slot 0 maps to digit 1
+PASS  packet=b'08Y01'       expected='2'    actual='2'    slot 1 maps to digit 2
+PASS  packet=b'08Y02'       expected='3'    actual='3'    slot 2 maps to digit 3
+PASS  packet=b'08Y03'       expected='?'    actual='?'    slot above the DIGITS table is rejected
+PASS  packet=b'08Y9'        expected='?'    actual='?'    one-digit slot above the table is rejected
+PASS  packet=b'08N,'        expected='?'    actual='?'    unmatched face becomes ?
+PASS  packet=b'08Y0'        expected='1'    actual='1'    short packet with one slot digit is accepted
+PASS  packet=b'08Y'         expected=None   actual=None   packet without a slot digit is ignored
+PASS  packet=b'07Y00'       expected=None   actual=None   wrong message prefix is ignored
+PASS  packet=b'08X00'       expected='?'    actual='?'    unknown match flag becomes ?
+
+Firmware identity checks
+========================================================================
+PASS  Task 2 and Task 3 share K210/main.py  (sha256:1e058ca762c0cdc0)
+PASS  Task 2 and Task 3 share microbit/microbit_k210.py  (sha256:1e8b1e00116d18fa)
+
+Result: 12 passed, 0 failed
+
+== 2. SHA-256 host check ==
+Sample:        fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108
+Same sample:   fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108
+Changed byte:  4708074461248f74f1424ce8dd30e85b5b345783365d61093e639a4cdec1b894
+Same sample gives the same digest: True
+Changed sample gives a different digest: True
+
+== 3. Python syntax check ==
+py_compile completed with exit code 0 for microbit_display.py, K210/main.py, microbit/microbit_k210.py, PC/face_hash.py and tests/test_uart_parser.py.
+
